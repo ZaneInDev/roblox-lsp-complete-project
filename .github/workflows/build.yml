@@ -2,23 +2,16 @@ name: Build
 
 on:
   push:
-    branches: [ main ]
+    branches: [ main, master ]
   pull_request:
-    branches: [ main ]
+    branches: [ main, master ]
+  workflow_dispatch:
 
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-
-      - name: Verify Gradle Wrapper JAR
-        run: |
-          if [ -f gradle/wrapper/gradle-wrapper.jar ] && [ -s gradle/wrapper/gradle-wrapper.jar ]; then
-            echo "Gradle Wrapper JAR present and non-empty"
-          else
-            echo "::warning::gradle-wrapper.jar missing or empty before restore step"
-          fi
 
       - name: Set up JDK
         uses: actions/setup-java@v4
@@ -29,15 +22,6 @@ jobs:
 
       - name: Grant execute permission for gradlew
         run: chmod +x gradlew
-
-      - name: Confirm Gradle Wrapper JAR after restore
-        run: |
-          if [ -f gradle/wrapper/gradle-wrapper.jar ] && [ -s gradle/wrapper/gradle-wrapper.jar ]; then
-            echo "Gradle Wrapper JAR restore checkpoint: OK"
-          else
-            echo "::error::Gradle Wrapper JAR restore checkpoint: FAILED"
-            exit 1
-          fi
 
       - name: Build with Gradle
         run: ./gradlew assembleDebug

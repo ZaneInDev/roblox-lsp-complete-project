@@ -26,6 +26,13 @@ jobs:
       - name: Build with Gradle
         run: ./gradlew assembleDebug
 
+      - name: Fix Android API 37 SDK Target Symlink
+        run: |
+          if [ -d "$ANDROID_HOME/platforms/android-37.0" ] && [ ! -e "$ANDROID_HOME/platforms/android-37" ]; then
+            ln -s android-37.0 "$ANDROID_HOME/platforms/android-37"
+            echo "Created symlink for android-37"
+          fi
+
       - name: Upload build output
         uses: actions/upload-artifact@v4
         with:

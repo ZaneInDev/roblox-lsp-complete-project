@@ -5,7 +5,7 @@ plugins {
 
 android {
     namespace = "com.example.robloxlsp"
-    compileSdk = 34
+    compileSdk = 37
 
     defaultConfig {
         applicationId = "com.example.robloxlsp"

@@ -23,11 +23,14 @@ jobs:
       - name: Grant execute permission for gradlew
         run: chmod +x gradlew
 
-      - name: Fix Android API 37 SDK Target Symlink
+      - name: Fix Android API 37 Directory Mismatch
         run: |
-          if [ -d "$ANDROID_HOME/platforms/android-37.0" ] && [ ! -e "$ANDROID_HOME/platforms/android-37" ]; then
-            ln -s android-37.0 "$ANDROID_HOME/platforms/android-37"
-            echo "Created symlink for android-37"
+          SDK_PLATFORMS="$ANDROID_HOME/platforms"
+          if [ -d "$SDK_PLATFORMS/android-37" ] && [ ! -e "$SDK_PLATFORMS/android-37.0" ]; then
+            mv "$SDK_PLATFORMS/android-37" "$SDK_PLATFORMS/android-37.0"
+            ln -s android-37.0 "$SDK_PLATFORMS/android-37"
+          elif [ -d "$SDK_PLATFORMS/android-37.0" ] && [ ! -e "$SDK_PLATFORMS/android-37" ]; then
+            ln -s android-37.0 "$SDK_PLATFORMS/android-37"
           fi
 
       - name: Build with Gradle
